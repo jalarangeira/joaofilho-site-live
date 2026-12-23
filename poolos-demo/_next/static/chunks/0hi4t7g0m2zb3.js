@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,38389,e=>{"use strict";var i=e.i(43476),r=e.i(24353),s=e.i(9355);e.s(["View",0,function(){return(0,i.jsx)(s.DemoPage,{children:e=>(0,i.jsx)(r.OrdersView,{supplier:e.get("supplier")??void 0})})}])}]);

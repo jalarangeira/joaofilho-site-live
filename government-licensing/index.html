@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en-AU" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Making a government licence easier to get right | Jon Filho</title><meta name="description" content="Work in progress: designing a government licence application from the form to the decision, and how I approach AI in public services."><link rel="icon" href="/media/favicon-light.png" media="(prefers-color-scheme: light)"><link rel="icon" href="/media/favicon-dark.png" media="(prefers-color-scheme: dark)"><link rel="preload" href="/fonts/acorn-semibold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/acorn-bold.woff2" as="font" type="font/woff2" crossorigin><meta property="og:type" content="website"><meta property="og:title" content="Making a government licence easier to get right | Jon Filho"><meta property="og:description" content="Work in progress: designing a government licence application from the form to the decision, and how I approach AI in public services."><meta property="og:image" content="https://www.joaofilho.com.au/media/og-case-study.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Making a government licence easier to get right | Jon Filho"><meta name="twitter:description" content="Work in progress: designing a government licence application from the form to the decision, and how I approach AI in public services."><meta name="twitter:image" content="https://www.joaofilho.com.au/media/og-case-study.png"><script>(() => {
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const path = (url) => new URL(url, location).pathname.replace(/\/$/, '');
+if (document.referrer.startsWith(location.origin + '/')) root.dataset.fromSite = '';
+const aim = () => {
+const r = $('[data-menu-open]')?.getBoundingClientRect();
+if (!r) return;
+root.style.setProperty('--menu-x', r.x + r.width / 2 + 'px');
+root.style.setProperty('--menu-y', r.y + r.height / 2 + 'px');
+};
+const seen = (el) => {
+const r = el?.getBoundingClientRect();
+return r && r.bottom > 40 && r.top < innerHeight - 40 ? el : null;
+};
+const card = (to) => seen($$('.card').find((c) => path(c.querySelector('a').href) === to));
+const opening = () => seen($('.cs-hero'));
+const measure = (block) => {
+const el = block.querySelector('.card__title, .cs-title');
+const words = document.createRange();
+words.selectNodeContents(el);
+const { width } = words.getBoundingClientRect();
+return { el, width, ems: width / parseFloat(getComputedStyle(el).fontSize) };
+};
+const name = (block, { el, width }, title) => {
+const top = block.matches('.cs-hero') ? $('.top') : el;
+const up = top.offsetHeight;
+block.style = 'view-transition-name:field' + (top === el ? '' : `;margin-top:-${up}px;border-top:${up}px solid transparent`);
+top.style = 'view-transition-name:header;position:relative;z-index:1';
+el.style = `view-transition-name:${title};width:${width + 0.5}px`;
+return () => (block.style = top.style = el.style = '');
+};
+let clicked;
+addEventListener('click', (e) => (clicked = e.target.closest?.('a')?.href));
+const calm = (move) => move?.ready.catch(() => {});
+addEventListener('pageswap', (e) => {
+calm(e.viewTransition);
+if (!e.viewTransition || still.matches || $('.menu[open]')) return;
+const to = path(e.activation?.entry?.url ?? clicked ?? '');
+const into = card(to);
+const block = into ?? opening();
+if (!block) return;
+const title = measure(block);
+sessionStorage.carry = [into ? to : '', path(location), getComputedStyle(block).backgroundColor, title.ems].join('|');
+addEventListener('pagehide', name(block, title, 'title'), { once: true });
+});
+addEventListener('pagereveal', (e) => {
+const [into, from, colour, ems] = (sessionStorage.carry ?? '').split('|');
+delete sessionStorage.carry;
+const move = e.viewTransition;
+calm(move);
+if (!move) return;
+aim();
+const tap = (t) => {
+if (t.target !== root || t.metaKey || t.ctrlKey) return;
+move.skipTransition();
+move.finished.then(() => document.elementFromPoint(t.clientX, t.clientY)?.closest('a, button')?.click());
+};
+addEventListener('click', tap);
+move.finished.then(() => removeEventListener('click', tap));
+const block = colour && (into ? into === path(location) && opening() : card(from));
+if (!block) return;
+const title = measure(block);
+const same = Math.abs(title.ems / ems - 1) < 0.02;
+const undo = name(block, title, same ? 'title' : 'none');
+root.style.setProperty('--wait', same ? '400ms' : '120ms');
+root.dataset.move = into ? 'in' : 'out';
+root.style.setProperty('--carry', colour);
+move.finished.then(() => {
+undo();
+delete root.dataset.move;
+});
+});
+document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('touchstart', () => {}, { passive: true });
+$('[data-menu-open]')?.addEventListener('click', aim, true);
+const io = new IntersectionObserver(
+(entries) => {
+for (const e of entries) {
+if (!e.isIntersecting) continue;
+e.target.classList.remove('is-waiting');
+io.unobserve(e.target);
+}
+},
+{ rootMargin: '1000000px 0px -15% 0px' },
+);
+for (const el of $$('[data-reveal], .card__media, .ba li, .art__wall')) {
+if (el.getBoundingClientRect().top < innerHeight) continue;
+el.classList.add('is-waiting');
+io.observe(el);
+}
+});
+})();
+</script><link rel="stylesheet" href="/_astro/Base.CIfGxi6-.css"><link rel="stylesheet" href="/_astro/Callout.r0YJmUzD.css"><link rel="stylesheet" href="/_astro/ProjectCard.Dd43hxlU.css"></head><body class="page-case" data-astro-cid-hkbrpulz><a class="skip-link" href="#main" data-astro-cid-hkbrpulz>Skip to content</a><div class="top field--lilac" data-astro-cid-hkbrpulz><header class="header" data-astro-cid-nen7h5rs><a class="header__logo" href="/" data-astro-cid-nen7h5rs>Hi, I&#39;m Jon Filho</a><div class="header__actions" data-astro-cid-nen7h5rs><a class="btn btn--outline header__about" href="/about" data-astro-cid-nen7h5rs>About me<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></a><button class="header__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open data-astro-cid-nen7h5rs><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg></button></div></header><!-- A native dialog: the browser keeps focus inside, closes on Esc and returns focus to the button --><dialog class="menu" aria-label="Site menu" data-menu data-astro-cid-xrc56gie><div class="menu__bar" data-astro-cid-xrc56gie><button class="menu__close" type="button" aria-label="Close menu" data-menu-close data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button></div><nav class="menu__nav" aria-label="Main" data-astro-cid-xrc56gie><ul class="menu__list" data-astro-cid-xrc56gie><li style="--i: 0" data-astro-cid-xrc56gie><a class="menu__link" href="/" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>Home</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(01)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li><li style="--i: 1" data-astro-cid-xrc56gie><a class="menu__link" href="/works" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>Work</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(02)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li><li style="--i: 2" data-astro-cid-xrc56gie><a class="menu__link" href="/about" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>About me</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(03)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li></ul></nav><div class="menu__contact" data-astro-cid-xrc56gie><a href="mailto:jonfilhodesign@gmail.com" data-astro-cid-xrc56gie>jonfilhodesign@gmail.com</a><a href="https://www.linkedin.com/in/joaoalf/" target="_blank" rel="noopener" data-astro-cid-xrc56gie>LinkedIn</a></div></dialog><script type="module">var e=document.querySelector(`[data-menu]`);document.querySelector(`[data-menu-open]`)?.addEventListener(`click`,()=>{e.open||e.showModal()}),document.querySelector(`[data-menu-close]`)?.addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target.closest(`a`)?.matches(`[aria-current], [target], [href^="mailto:"]`)&&e.close()}),window.addEventListener(`pagehide`,()=>e.close());</script></div><main id="main" tabindex="-1" data-astro-cid-hkbrpulz><article class="cs"><header class="cs-hero field--lilac cs-hero--picture"><p class="cs-eyebrow">Queensland Government · Work in progress</p><h1 class="cs-title">Making a government licence easier to get right</h1><div class="cs-overview"><p class="cs-label">Overview</p><p>A licence application asks a lot of people on both sides: the person applying, and the officer who has to decide. I&#39;m working on that experience from end to end. This is a short introduction while the work is under way.</p></div><dl class="cs-meta"><div><dt>Position</dt><dd>UX Lead (contract)</dd></div><div><dt>Scope</dt><dd>Research · Service design · UX and UI · Prototyping</dd></div><div><dt>Sector</dt><dd>Government licensing</dd></div><div><dt>Status</dt><dd>In progress</dd></div></dl><div class="cs-hero__picture"><img src="/_astro/licensing-illustration.BFrLuqNI_1LV6bd.webp" srcset="/_astro/licensing-illustration.BFrLuqNI_Pm3By.webp 500w, /_astro/licensing-illustration.BFrLuqNI_2ipcN4.webp 760w, /_astro/licensing-illustration.BFrLuqNI_2sDqy9.webp 1293w" alt="Illustration of a licence application form, with a note that says a person decides, every time" sizes="(max-width: 809px) 100vw, 760px" loading="eager" decoding="async" width="2000" height="1520"></div></header><section class="cs-text cs-section"><p class="cs-label">The problem</p><h2 class="cs-h2">One missing detail can hold everything up</h2><p class="cs-p">People applying for a licence have to prove who they are, what they're qualified to do and what they've done. It's easy to miss something. When that happens, the applicant waits, and the officer has to stop and ask.</p><div class="cs-grid"><div class="cs-note"><p class="cs-tag">For applicants</p><p>Make it clear what's needed, before they send it.</p></div><div class="cs-note"><p class="cs-tag">For officers</p><p>Make it clear what's there, what's missing and what needs their judgement.</p></div></div></section><section class="cs-text cs-section"><p class="cs-label">My role</p><h2 class="cs-h2">Joining up the form and the decision</h2><p class="cs-p">I lead the UX work. I look at the public form and the staff side as one service, because a better form makes a better assessment. I use the Queensland Government Design System for public pages, so they look and work like the rest of government.</p></section><section class="cs-text cs-section"><p class="cs-label">AI in government</p><h2 class="cs-h2">Four rules I design by</h2><ol class="cs-list"><li><span class="num">01</span><div><p class="lead">A person decides</p><p>AI can help someone prepare. It shouldn't approve or refuse anyone.</p></div></li><li><span class="num">02</span><div><p class="lead">Show the evidence</p><p>People should be able to check where an answer came from, not just trust it.</p></div></li><li><span class="num">03</span><div><p class="lead">Be honest about doubt</p><p>If AI couldn't read something, the screen should say so.</p></div></li><li><span class="num">04</span><div><p class="lead">Work for everyone</p><p>Public services have to work with a keyboard, a screen reader and a phone. So do the tools staff use.</p></div></li></ol></section><section class="cs-text cs-section"><p class="cs-label">What&#39;s next</p><h2 class="cs-h2">The full story is still being written</h2><p class="cs-p">I'll share the research, the designs and the results here when the work is ready to be public. Until then, I'm happy to talk about how I approach government services.</p><p class="cs-dark field--purple">Good government design helps people get it right the first time.</p></section></article><section class="next" data-astro-cid-hlx7m6gn><div class="next__head frame" data-astro-cid-hlx7m6gn><h2 class="mega" data-astro-cid-hlx7m6gn><span data-astro-cid-hlx7m6gn>Next</span> case study</h2><a class="btn btn--outline" href="/works" data-astro-cid-hlx7m6gn>All work</a></div><article class="card card--lead field--stone card--full" data-astro-cid-y2vllrex><div class="card__media" data-astro-cid-y2vllrex><img src="/_astro/homeloan-11.vMnSuAbK_1yQ4dy.webp" srcset="/_astro/homeloan-11.vMnSuAbK_20aqXw.webp 400w, /_astro/homeloan-11.vMnSuAbK_Z1nB0i2.webp 731w, /_astro/homeloan-11.vMnSuAbK_1CDHbM.webp 1152w" alt sizes="(max-width: 809px) 110vw, 700px" loading="lazy" data-astro-cid-y2vllrex="true" decoding="async" width="1920" height="960"></div><div class="card__meta" data-astro-cid-y2vllrex><p class="card__label" data-astro-cid-y2vllrex>People&#39;s Choice · Banking</p><h3 class="card__title" data-astro-cid-y2vllrex><a class="card__link" href="/home-loan-made-easy" data-astro-cid-y2vllrex>Home loan made easy</a></h3><p class="card__result" data-astro-cid-y2vllrex>A tested application flow and a first shared design system</p></div><span class="card__arrow" data-astro-cid-y2vllrex><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></article></section></main><footer class="footer field--ink" data-astro-cid-jo6i4kqk><div class="footer__inner" data-astro-cid-jo6i4kqk><div class="footer__top" data-astro-cid-jo6i4kqk><h2 class="footer__cta" data-astro-cid-jo6i4kqk>Interested in collaborating?</h2><img src="/_astro/portrait-burst.CiGQg01E_Z1FSB43.webp" alt data-astro-cid-jo6i4kqk="true" loading="lazy" decoding="async" width="240" height="240" class="footer__avatar"></div><div class="footer__cols" data-astro-cid-jo6i4kqk><div class="footer__contact" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>Send me an email or reach out on LinkedIn</p><p data-astro-cid-jo6i4kqk><a class="footer__email" href="mailto:jonfilhodesign@gmail.com" data-astro-cid-jo6i4kqk>jonfilhodesign@gmail.com</a></p></div><nav aria-label="Footer" data-astro-cid-jo6i4kqk><h2 class="footer__heading" data-astro-cid-jo6i4kqk>Navigation</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/" data-astro-cid-jo6i4kqk>Home</a></li><li data-astro-cid-jo6i4kqk><a href="/works" data-astro-cid-jo6i4kqk>Work</a></li><li data-astro-cid-jo6i4kqk><a href="/about" data-astro-cid-jo6i4kqk>About</a></li></ul></nav><div data-astro-cid-jo6i4kqk><h2 class="footer__heading" data-astro-cid-jo6i4kqk>Links</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://www.linkedin.com/in/joaoalf/" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>LinkedIn</a></li><li data-astro-cid-jo6i4kqk><a href="https://github.com/jalarangeira" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="https://drive.google.com/file/d/1mUXJJNMOqWKmSwnEqEHQzAeiirpjXhmP/view?usp=drive_link" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>Resume</a></li><li data-astro-cid-jo6i4kqk><a href="https://www.behance.net/johnnylarange" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>Behance</a></li></ul></div></div><div class="footer__legal" data-astro-cid-jo6i4kqk><p class="footer__name" data-astro-cid-jo6i4kqk>Jon Filho</p><div data-astro-cid-jo6i4kqk><p class="footer__disclaimer" data-astro-cid-jo6i4kqk>The work presented on this website is intended solely to demonstrate professional experience and design capability. All case studies have been prepared with care to avoid disclosure of confidential or proprietary information. This portfolio should not be used to gain competitive advantage against any organisation featured or referenced.</p><p class="footer__copy" data-astro-cid-jo6i4kqk>©2026 All Rights Reserved. <span data-astro-cid-jo6i4kqk>Designed with 🤍</span></p></div></div></div></footer></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en-AU" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Jon Filho</title><meta name="description" content="The page you're after has moved or doesn't exist."><link rel="icon" href="/media/favicon-light.png" media="(prefers-color-scheme: light)"><link rel="icon" href="/media/favicon-dark.png" media="(prefers-color-scheme: dark)"><link rel="preload" href="/fonts/acorn-semibold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/acorn-bold.woff2" as="font" type="font/woff2" crossorigin><meta property="og:type" content="website"><meta property="og:title" content="Page not found | Jon Filho"><meta property="og:description" content="The page you're after has moved or doesn't exist."><meta property="og:image" content="https://www.joaofilho.com.au/media/og-default.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Page not found | Jon Filho"><meta name="twitter:description" content="The page you're after has moved or doesn't exist."><meta name="twitter:image" content="https://www.joaofilho.com.au/media/og-default.png"><script>(() => {
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const path = (url) => new URL(url, location).pathname.replace(/\/$/, '');
+if (document.referrer.startsWith(location.origin + '/')) root.dataset.fromSite = '';
+const aim = () => {
+const r = $('[data-menu-open]')?.getBoundingClientRect();
+if (!r) return;
+root.style.setProperty('--menu-x', r.x + r.width / 2 + 'px');
+root.style.setProperty('--menu-y', r.y + r.height / 2 + 'px');
+};
+const seen = (el) => {
+const r = el?.getBoundingClientRect();
+return r && r.bottom > 40 && r.top < innerHeight - 40 ? el : null;
+};
+const card = (to) => seen($$('.card').find((c) => path(c.querySelector('a').href) === to));
+const opening = () => seen($('.cs-hero'));
+const measure = (block) => {
+const el = block.querySelector('.card__title, .cs-title');
+const words = document.createRange();
+words.selectNodeContents(el);
+const { width } = words.getBoundingClientRect();
+return { el, width, ems: width / parseFloat(getComputedStyle(el).fontSize) };
+};
+const name = (block, { el, width }, title) => {
+const top = block.matches('.cs-hero') ? $('.top') : el;
+const up = top.offsetHeight;
+block.style = 'view-transition-name:field' + (top === el ? '' : `;margin-top:-${up}px;border-top:${up}px solid transparent`);
+top.style = 'view-transition-name:header;position:relative;z-index:1';
+el.style = `view-transition-name:${title};width:${width + 0.5}px`;
+return () => (block.style = top.style = el.style = '');
+};
+let clicked;
+addEventListener('click', (e) => (clicked = e.target.closest?.('a')?.href));
+const calm = (move) => move?.ready.catch(() => {});
+addEventListener('pageswap', (e) => {
+calm(e.viewTransition);
+if (!e.viewTransition || still.matches || $('.menu[open]')) return;
+const to = path(e.activation?.entry?.url ?? clicked ?? '');
+const into = card(to);
+const block = into ?? opening();
+if (!block) return;
+const title = measure(block);
+sessionStorage.carry = [into ? to : '', path(location), getComputedStyle(block).backgroundColor, title.ems].join('|');
+addEventListener('pagehide', name(block, title, 'title'), { once: true });
+});
+addEventListener('pagereveal', (e) => {
+const [into, from, colour, ems] = (sessionStorage.carry ?? '').split('|');
+delete sessionStorage.carry;
+const move = e.viewTransition;
+calm(move);
+if (!move) return;
+aim();
+const tap = (t) => {
+if (t.target !== root || t.metaKey || t.ctrlKey) return;
+move.skipTransition();
+move.finished.then(() => document.elementFromPoint(t.clientX, t.clientY)?.closest('a, button')?.click());
+};
+addEventListener('click', tap);
+move.finished.then(() => removeEventListener('click', tap));
+const block = colour && (into ? into === path(location) && opening() : card(from));
+if (!block) return;
+const title = measure(block);
+const same = Math.abs(title.ems / ems - 1) < 0.02;
+const undo = name(block, title, same ? 'title' : 'none');
+root.style.setProperty('--wait', same ? '400ms' : '120ms');
+root.dataset.move = into ? 'in' : 'out';
+root.style.setProperty('--carry', colour);
+move.finished.then(() => {
+undo();
+delete root.dataset.move;
+});
+});
+document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('touchstart', () => {}, { passive: true });
+$('[data-menu-open]')?.addEventListener('click', aim, true);
+const io = new IntersectionObserver(
+(entries) => {
+for (const e of entries) {
+if (!e.isIntersecting) continue;
+e.target.classList.remove('is-waiting');
+io.unobserve(e.target);
+}
+},
+{ rootMargin: '1000000px 0px -15% 0px' },
+);
+for (const el of $$('[data-reveal], .card__media, .ba li, .art__wall')) {
+if (el.getBoundingClientRect().top < innerHeight) continue;
+el.classList.add('is-waiting');
+io.observe(el);
+}
+});
+})();
+</script><link rel="stylesheet" href="/_astro/Base.CIfGxi6-.css"><style>.missing[data-astro-cid-ibpinaeu]{padding-block:120px 144px}h1[data-astro-cid-ibpinaeu]{font-family:var(--font-display);letter-spacing:-.5px;color:var(--purple);font-size:64px;font-weight:600;line-height:64px}p[data-astro-cid-ibpinaeu]{margin:24px 0 32px}@media (width<=809.98px){h1[data-astro-cid-ibpinaeu]{font-size:40px;line-height:40px}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip-link" href="#main" data-astro-cid-hkbrpulz>Skip to content</a><div class="top" data-astro-cid-hkbrpulz><header class="header" data-astro-cid-nen7h5rs><a class="header__logo" href="/" data-astro-cid-nen7h5rs>Hi, I&#39;m Jon Filho</a><div class="header__actions" data-astro-cid-nen7h5rs><a class="btn btn--outline header__about" href="/about" data-astro-cid-nen7h5rs>About me<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></a><button class="header__menu" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open data-astro-cid-nen7h5rs><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg></button></div></header><!-- A native dialog: the browser keeps focus inside, closes on Esc and returns focus to the button --><dialog class="menu" aria-label="Site menu" data-menu data-astro-cid-xrc56gie><div class="menu__bar" data-astro-cid-xrc56gie><button class="menu__close" type="button" aria-label="Close menu" data-menu-close data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button></div><nav class="menu__nav" aria-label="Main" data-astro-cid-xrc56gie><ul class="menu__list" data-astro-cid-xrc56gie><li style="--i: 0" data-astro-cid-xrc56gie><a class="menu__link" href="/" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>Home</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(01)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li><li style="--i: 1" data-astro-cid-xrc56gie><a class="menu__link" href="/works" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>Work</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(02)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li><li style="--i: 2" data-astro-cid-xrc56gie><a class="menu__link" href="/about" data-astro-cid-xrc56gie><span class="menu__word" data-astro-cid-xrc56gie>About me</span><span class="menu__num" aria-hidden="true" data-astro-cid-xrc56gie>(03)</span><span class="menu__pill" data-astro-cid-xrc56gie><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg></span></a></li></ul></nav><div class="menu__contact" data-astro-cid-xrc56gie><a href="mailto:jonfilhodesign@gmail.com" data-astro-cid-xrc56gie>jonfilhodesign@gmail.com</a><a href="https://www.linkedin.com/in/joaoalf/" target="_blank" rel="noopener" data-astro-cid-xrc56gie>LinkedIn</a></div></dialog><script type="module">var e=document.querySelector(`[data-menu]`);document.querySelector(`[data-menu-open]`)?.addEventListener(`click`,()=>{e.open||e.showModal()}),document.querySelector(`[data-menu-close]`)?.addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target.closest(`a`)?.matches(`[aria-current], [target], [href^="mailto:"]`)&&e.close()}),window.addEventListener(`pagehide`,()=>e.close());</script></div><main id="main" tabindex="-1" data-astro-cid-hkbrpulz><section class="frame missing" data-astro-cid-ibpinaeu><h1 data-astro-cid-ibpinaeu>Page not found</h1><p data-astro-cid-ibpinaeu>The page you're after has moved or doesn't exist.</p><a class="btn btn--solid" href="/" data-astro-cid-ibpinaeu>Back to home</a></section></main><footer class="footer field--ink" data-astro-cid-jo6i4kqk><div class="footer__inner" data-astro-cid-jo6i4kqk><div class="footer__top" data-astro-cid-jo6i4kqk><h2 class="footer__cta" data-astro-cid-jo6i4kqk>Interested in collaborating?</h2><img src="/_astro/portrait-burst.CiGQg01E_Z1FSB43.webp" alt data-astro-cid-jo6i4kqk="true" loading="lazy" decoding="async" width="240" height="240" class="footer__avatar"></div><div class="footer__cols" data-astro-cid-jo6i4kqk><div class="footer__contact" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>Send me an email or reach out on LinkedIn</p><p data-astro-cid-jo6i4kqk><a class="footer__email" href="mailto:jonfilhodesign@gmail.com" data-astro-cid-jo6i4kqk>jonfilhodesign@gmail.com</a></p></div><nav aria-label="Footer" data-astro-cid-jo6i4kqk><h2 class="footer__heading" data-astro-cid-jo6i4kqk>Navigation</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/" data-astro-cid-jo6i4kqk>Home</a></li><li data-astro-cid-jo6i4kqk><a href="/works" data-astro-cid-jo6i4kqk>Work</a></li><li data-astro-cid-jo6i4kqk><a href="/about" data-astro-cid-jo6i4kqk>About</a></li></ul></nav><div data-astro-cid-jo6i4kqk><h2 class="footer__heading" data-astro-cid-jo6i4kqk>Links</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://www.linkedin.com/in/joaoalf/" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>LinkedIn</a></li><li data-astro-cid-jo6i4kqk><a href="https://github.com/jalarangeira" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="https://drive.google.com/file/d/1mUXJJNMOqWKmSwnEqEHQzAeiirpjXhmP/view?usp=drive_link" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>Resume</a></li><li data-astro-cid-jo6i4kqk><a href="https://www.behance.net/johnnylarange" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk>Behance</a></li></ul></div></div><div class="footer__legal" data-astro-cid-jo6i4kqk><p class="footer__name" data-astro-cid-jo6i4kqk>Jon Filho</p><div data-astro-cid-jo6i4kqk><p class="footer__disclaimer" data-astro-cid-jo6i4kqk>The work presented on this website is intended solely to demonstrate professional experience and design capability. All case studies have been prepared with care to avoid disclosure of confidential or proprietary information. This portfolio should not be used to gain competitive advantage against any organisation featured or referenced.</p><p class="footer__copy" data-astro-cid-jo6i4kqk>©2026 All Rights Reserved. <span data-astro-cid-jo6i4kqk>Designed with 🤍</span></p></div></div></div></footer></body></html>
